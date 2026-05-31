@@ -30,6 +30,10 @@
               </a-space>
               <template #overlay>
                 <a-menu>
+                  <a-menu-item @click="doUploadInfo">
+                    <user-outlined />
+                    修改个人信息
+                  </a-menu-item>
                   <a-menu-item @click="doLogout">
                     <logout-outlined />
                     退出登录
@@ -48,7 +52,7 @@
 </template>
 <script lang="ts" setup>
 import { computed, h, ref } from 'vue'
-import { HomeOutlined, LogoutOutlined } from '@ant-design/icons-vue'
+import { HomeOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons-vue'
 import { type MenuProps, message } from 'ant-design-vue'
 import { useRouter } from 'vue-router'
 import { useLoginUserStore } from '@/stores/useLoginUserStore.ts'
@@ -125,6 +129,13 @@ const doLogout = async () => {
   } else {
     message.error('退出登录失败' + res.data.message)
   }
+}
+
+//用户上传信息事件定义
+const doUploadInfo = () => {
+  router.push({
+    path: '/user/uploadInfo',
+  })
 }
 </script>
 

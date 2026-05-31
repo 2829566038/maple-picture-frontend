@@ -42,9 +42,10 @@
           <a-card hoverable @click="doClickPicture(picture)">
             <template #cover>
               <img
+                style="height: 180px; object-fit: cover"
                 :alt="picture.name"
-                :src="picture.url"
-                style="height: 210px; object-fit: cover"
+                :src="picture.thumbnailUrl ?? picture.url"
+                loading="lazy"
               />
             </template>
             <a-card-meta :title="picture.name">
